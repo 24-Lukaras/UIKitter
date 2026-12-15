@@ -1,0 +1,44 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "UIKitter product – showcase";
+}
+
+@section Header {
+    <ui-heading text="Product app" level="1" />
+    <ui-badge text="POC" variant="Info" pill="true" />
+    <ui-button text="Primary action" variant="Primary" />
+    <ui-button text="Secondary" variant="Secondary" />
+}
+
+@section Sidebar {
+    <ui-heading text="Navigation" level="4" />
+    <ui-text text="Generated pages live under /Generated/{Name}." />
+    <ui-button text="Example: /Generated/Demo" href="/Generated/Demo" variant="Secondary" />
+}
+
+<ui-heading text="Every page here is built from the UIKitter.Components RCL" level="2" />
+<ui-text text="This web app contains no UI code of its own: the layout, CSS and tag helpers all come from the Razor Class Library." />
+
+<ui-alert message="Info alert" type="Info" />
+<ui-alert message="Success alert" type="Success" />
+<ui-alert message="Warning alert" type="Warning" />
+<ui-alert message="Error alert" type="Error" />
+
+<ui-card title="A card" body="@("Cards group related content.\nLine breaks are preserved.")" />
+
+<ui-input label="E-mail" name="email" placeholder="you@example.com" input-type="Email" />
+<ui-input label="Password" name="password" input-type="Password" />
+
+<ui-text text="Badges:" />
+<ui-badge text="Neutral" />
+<ui-badge text="Info" variant="Info" />
+<ui-badge text="Success" variant="Success" pill="true" />
+<ui-badge text="Warning" variant="Warning" />
+<ui-badge text="Danger" variant="Danger" pill="true" />
+
+<ui-button text="Delete" variant="Danger" />
+
+@section Footer {
+    <ui-text text="© UIKitter proof of concept" />
+}

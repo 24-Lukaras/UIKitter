@@ -1,0 +1,46 @@
+@*
+    UIKitter shared layout. Regions (see UiRegions):
+      Header  -> @section Header { }
+      Sidebar -> @section Sidebar { }
+      Main    -> page body
+      Footer  -> @section Footer { }
+*@
+@{
+    var hasSidebar = IsSectionDefined(UiRegions.Sidebar);
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/_content/UIKitter.Components/css/ui-kit.css" asp-append-version="true" />
+    @await RenderSectionAsync("Head", required: false)
+</head>
+<body class="ui-body">
+    <div class="ui-shell @(hasSidebar ? "ui-shell--with-sidebar" : null)">
+        @if (IsSectionDefined(UiRegions.Header))
+        {
+            <header class="ui-region ui-region--header">
+                @await RenderSectionAsync(UiRegions.Header)
+            </header>
+        }
+        @if (hasSidebar)
+        {
+            <aside class="ui-region ui-region--sidebar">
+                @await RenderSectionAsync(UiRegions.Sidebar)
+            </aside>
+        }
+        <main class="ui-region ui-region--main">
+            @RenderBody()
+        </main>
+        @if (IsSectionDefined(UiRegions.Footer))
+        {
+            <footer class="ui-region ui-region--footer">
+                @await RenderSectionAsync(UiRegions.Footer)
+            </footer>
+        }
+    </div>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

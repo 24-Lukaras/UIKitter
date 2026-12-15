@@ -1,0 +1,21 @@
+@page
+@model RenderModel
+@{
+    ViewData["Title"] = Model.Title;
+
+    // Sections can't be declared conditionally with @section, so the non-empty
+    // regions are registered programmatically – exactly what the layout expects.
+    foreach (var (region, html) in Model.Regions)
+    {
+        if (region == UiRegions.Main) continue;
+        DefineSection(region, () =>
+        {
+            Write(html);
+            return Task.CompletedTask;
+        });
+    }
+}
+@if (Model.Regions.TryGetValue(UiRegions.Main, out var main))
+{
+    @main
+}

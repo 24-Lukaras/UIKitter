@@ -1,0 +1,192 @@
+/* ============================================================
+   UIKitter UI kit – design tokens, layout shell, components
+   ============================================================ */
+
+:root {
+    --ui-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --ui-radius: 6px;
+    --ui-space-1: 4px;
+    --ui-space-2: 8px;
+    --ui-space-3: 12px;
+    --ui-space-4: 16px;
+    --ui-space-6: 24px;
+
+    --ui-bg: #f6f7f9;
+    --ui-surface: #ffffff;
+    --ui-border: #dfe3e8;
+    --ui-text: #1d2430;
+    --ui-text-muted: #5b6573;
+
+    --ui-primary: #3b5bdb;
+    --ui-primary-contrast: #ffffff;
+    --ui-secondary: #e9ecf2;
+    --ui-secondary-contrast: #1d2430;
+    --ui-danger: #c92a2a;
+    --ui-danger-contrast: #ffffff;
+
+    --ui-info-bg: #e7f0ff;     --ui-info-fg: #1c4bb8;
+    --ui-success-bg: #e6f6ea;  --ui-success-fg: #1e7a36;
+    --ui-warning-bg: #fff4dc;  --ui-warning-fg: #8a5a00;
+    --ui-error-bg: #fde8e8;    --ui-error-fg: #a61e1e;
+    --ui-neutral-bg: #eceff3;  --ui-neutral-fg: #3c4654;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+.ui-body {
+    margin: 0;
+    font-family: var(--ui-font);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ui-text);
+    background: var(--ui-bg);
+}
+
+/* ---------- Layout shell ---------- */
+
+.ui-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: "header" "main" "footer";
+}
+
+.ui-shell--with-sidebar {
+    grid-template-columns: 240px 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+}
+
+.ui-region { padding: var(--ui-space-4) var(--ui-space-6); }
+
+.ui-region--header {
+    grid-area: header;
+    background: var(--ui-surface);
+    border-bottom: 1px solid var(--ui-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ui-space-3);
+}
+.ui-region--header > .ui-heading { margin: 0; margin-right: auto; }
+
+.ui-region--sidebar {
+    grid-area: sidebar;
+    background: var(--ui-surface);
+    border-right: 1px solid var(--ui-border);
+}
+
+.ui-region--main {
+    grid-area: main;
+    max-width: 960px;
+    width: 100%;
+}
+
+.ui-region--footer {
+    grid-area: footer;
+    border-top: 1px solid var(--ui-border);
+    color: var(--ui-text-muted);
+    font-size: 14px;
+}
+
+.ui-region > * + * { margin-top: var(--ui-space-3); }
+.ui-region--header > * + * { margin-top: 0; }
+
+@media (max-width: 720px) {
+    .ui-shell--with-sidebar {
+        grid-template-columns: 1fr;
+        grid-template-areas: "header" "sidebar" "main" "footer";
+    }
+    .ui-region--sidebar { border-right: 0; border-bottom: 1px solid var(--ui-border); }
+    .ui-region { padding: var(--ui-space-3) var(--ui-space-4); }
+}
+
+/* ---------- Typography ---------- */
+
+.ui-heading { margin: var(--ui-space-2) 0; line-height: 1.25; font-weight: 650; }
+.ui-heading--1 { font-size: 2rem; }
+.ui-heading--2 { font-size: 1.5rem; }
+.ui-heading--3 { font-size: 1.25rem; }
+.ui-heading--4 { font-size: 1.05rem; }
+
+.ui-text { margin: 0; white-space: pre-line; }
+
+/* ---------- Button ---------- */
+
+.ui-btn {
+    display: inline-block;
+    padding: var(--ui-space-2) var(--ui-space-4);
+    border: 1px solid transparent;
+    border-radius: var(--ui-radius);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: filter .15s;
+}
+.ui-btn:hover { filter: brightness(0.92); }
+.ui-btn:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 2px; }
+.ui-btn--primary   { background: var(--ui-primary);   color: var(--ui-primary-contrast); }
+.ui-btn--secondary { background: var(--ui-secondary); color: var(--ui-secondary-contrast); border-color: var(--ui-border); }
+.ui-btn--danger    { background: var(--ui-danger);    color: var(--ui-danger-contrast); }
+
+/* ---------- Alert ---------- */
+
+.ui-alert {
+    padding: var(--ui-space-3) var(--ui-space-4);
+    border-radius: var(--ui-radius);
+    border-left: 4px solid currentColor;
+    white-space: pre-line;
+}
+.ui-alert--info    { background: var(--ui-info-bg);    color: var(--ui-info-fg); }
+.ui-alert--success { background: var(--ui-success-bg); color: var(--ui-success-fg); }
+.ui-alert--warning { background: var(--ui-warning-bg); color: var(--ui-warning-fg); }
+.ui-alert--error   { background: var(--ui-error-bg);   color: var(--ui-error-fg); }
+
+/* ---------- Card ---------- */
+
+.ui-card {
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    padding: var(--ui-space-4);
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .05);
+}
+.ui-card__title { margin: 0 0 var(--ui-space-2); font-size: 1.1rem; }
+.ui-card__body { color: var(--ui-text-muted); white-space: pre-line; }
+
+/* ---------- Input ---------- */
+
+.ui-field { display: flex; flex-direction: column; gap: var(--ui-space-1); max-width: 420px; }
+.ui-field__label { font-weight: 600; font-size: 14px; }
+.ui-field__input {
+    font: inherit;
+    padding: var(--ui-space-2) var(--ui-space-3);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    background: var(--ui-surface);
+    color: var(--ui-text);
+}
+.ui-field__input:focus { outline: 2px solid var(--ui-primary); outline-offset: 0; border-color: var(--ui-primary); }
+
+/* ---------- Badge ---------- */
+
+.ui-badge {
+    display: inline-block;
+    padding: 2px var(--ui-space-2);
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    vertical-align: middle;
+}
+.ui-badge--pill    { border-radius: 999px; padding-inline: var(--ui-space-3); }
+.ui-badge--neutral { background: var(--ui-neutral-bg); color: var(--ui-neutral-fg); }
+.ui-badge--info    { background: var(--ui-info-bg);    color: var(--ui-info-fg); }
+.ui-badge--success { background: var(--ui-success-bg); color: var(--ui-success-fg); }
+.ui-badge--warning { background: var(--ui-warning-bg); color: var(--ui-warning-fg); }
+.ui-badge--danger  { background: var(--ui-error-bg);   color: var(--ui-error-fg); }

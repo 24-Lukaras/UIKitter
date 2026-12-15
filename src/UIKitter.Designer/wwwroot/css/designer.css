@@ -1,0 +1,191 @@
+:root {
+    --d-bg: #eef0f4;
+    --d-surface: #ffffff;
+    --d-border: #d5dae2;
+    --d-text: #1f2633;
+    --d-muted: #677285;
+    --d-accent: #3b5bdb;
+    --d-accent-soft: #e5ebff;
+    --d-danger: #c92a2a;
+    --d-radius: 6px;
+    --d-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    font: 14px/1.4 var(--d-font);
+    color: var(--d-text);
+    background: var(--d-bg);
+}
+
+/* ---------- toolbar ---------- */
+
+.d-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    background: var(--d-surface);
+    border-bottom: 1px solid var(--d-border);
+}
+.d-brand { margin-right: 8px; }
+.d-field { display: flex; align-items: center; gap: 6px; color: var(--d-muted); }
+.d-field--grow { flex: 1 1 200px; }
+.d-field--grow input { flex: 1; }
+.d-field input, .d-props input, .d-props select, .d-props textarea {
+    font: inherit;
+    color: var(--d-text);
+    padding: 5px 8px;
+    border: 1px solid var(--d-border);
+    border-radius: var(--d-radius);
+    background: var(--d-surface);
+    min-width: 0;
+}
+.d-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.d-btn {
+    font: inherit;
+    padding: 6px 12px;
+    border: 1px solid var(--d-border);
+    border-radius: var(--d-radius);
+    background: var(--d-surface);
+    color: var(--d-text);
+    cursor: pointer;
+    white-space: nowrap;
+}
+.d-btn:hover { background: #f3f5f8; }
+.d-btn--primary { background: var(--d-accent); border-color: var(--d-accent); color: #fff; }
+.d-btn--primary:hover { background: #3049b8; }
+.d-btn--danger { color: var(--d-danger); }
+
+/* ---------- workspace ---------- */
+
+.d-workspace {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 220px 1fr 280px;
+}
+
+.d-panel {
+    background: var(--d-surface);
+    padding: 12px;
+    overflow: auto;
+}
+.d-palette { border-right: 1px solid var(--d-border); }
+.d-props { border-left: 1px solid var(--d-border); }
+.d-panel__title { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--d-muted); margin: 0 0 6px; }
+.d-hint { color: var(--d-muted); margin: 0 0 12px; font-size: 13px; }
+
+.d-category { font-size: 12px; font-weight: 600; color: var(--d-muted); margin: 12px 0 4px; }
+
+.d-palette-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    padding: 6px 10px;
+    margin-bottom: 4px;
+    border: 1px solid var(--d-border);
+    border-radius: var(--d-radius);
+    background: #fafbfc;
+    color: var(--d-text);
+    cursor: grab;
+}
+.d-palette-item:hover { border-color: var(--d-accent); background: var(--d-accent-soft); }
+.d-palette-item small { display: block; color: var(--d-muted); font-size: 12px; }
+
+/* ---------- canvas (mirrors the _UiLayout grid) ---------- */
+
+.d-canvas {
+    overflow: auto;
+    padding: 16px;
+    display: grid;
+    gap: 10px;
+    grid-template-columns: 200px 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "Header Header"
+        "Sidebar Main"
+        "Footer Footer";
+    align-content: start;
+}
+
+.d-region {
+    border: 2px dashed var(--d-border);
+    border-radius: var(--d-radius);
+    background: rgba(255, 255, 255, .6);
+    padding: 8px;
+    min-height: 70px;
+}
+.d-region--Main { min-height: 260px; }
+.d-region.is-over { border-color: var(--d-accent); background: var(--d-accent-soft); }
+.d-region__label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--d-muted); margin-bottom: 6px; }
+.d-region__list { display: flex; flex-direction: column; gap: 6px; min-height: 30px; }
+.d-region--Header .d-region__list { flex-direction: row; flex-wrap: wrap; }
+
+.d-node {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 30px 6px 10px;
+    background: var(--d-surface);
+    border: 1px solid var(--d-border);
+    border-radius: var(--d-radius);
+    cursor: grab;
+    min-width: 0;
+}
+.d-node:hover { border-color: #9aa6b8; }
+.d-node.is-selected { border-color: var(--d-accent); box-shadow: 0 0 0 2px var(--d-accent-soft); }
+.d-node.is-dragging { opacity: .4; }
+.d-node__tag { font-weight: 600; white-space: nowrap; }
+.d-node__summary { color: var(--d-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.d-node__remove {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: none;
+    color: var(--d-muted);
+    font-size: 16px;
+    line-height: 1;
+    padding: 2px 6px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+.d-node__remove:hover { color: var(--d-danger); background: #fdecec; }
+
+.d-drop-marker { height: 3px; background: var(--d-accent); border-radius: 2px; }
+.d-region--Header .d-drop-marker { width: 3px; height: auto; align-self: stretch; }
+
+/* ---------- property panel ---------- */
+
+.d-props__heading { margin: 0 0 2px; font-size: 16px; }
+.d-props__tag { color: var(--d-muted); font-family: ui-monospace, Consolas, monospace; font-size: 12px; margin-bottom: 12px; }
+.d-prop { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.d-prop > span { font-weight: 600; font-size: 13px; }
+.d-prop textarea { resize: vertical; min-height: 70px; }
+.d-prop--check { flex-direction: row; align-items: center; gap: 8px; }
+.d-prop code { color: var(--d-muted); font-size: 11px; font-weight: 400; }
+
+/* ---------- source dialog ---------- */
+
+.d-dialog { width: min(900px, 95vw); max-height: 85vh; padding: 0; border: 1px solid var(--d-border); border-radius: 8px; }
+.d-dialog::backdrop { background: rgba(20, 25, 35, .45); }
+.d-dialog__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--d-border); }
+.d-source { margin: 0; padding: 14px; overflow: auto; max-height: calc(85vh - 60px); background: #f8f9fb; font: 13px/1.5 ui-monospace, Consolas, monospace; }
+
+@media (max-width: 900px) {
+    .d-workspace { grid-template-columns: 1fr; }
+    .d-palette, .d-props { border: 0; border-bottom: 1px solid var(--d-border); }
+    .d-canvas { grid-template-columns: 1fr; grid-template-areas: "Header" "Sidebar" "Main" "Footer"; }
+}

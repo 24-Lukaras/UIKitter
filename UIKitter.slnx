@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/UIKitter.Components/UIKitter.Components.csproj" />
+    <Project Path="src/UIKitter.Designer/UIKitter.Designer.csproj" />
+    <Project Path="src/UIKitter.Web/UIKitter.Web.csproj" />
+  </Folder>
+</Solution>

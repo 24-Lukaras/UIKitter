@@ -1,0 +1,13 @@
+﻿@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<ui-heading text="Error" level="1" />
+<ui-alert message="An error occurred while processing your request." type="Error" />
+
+@if (Model.ShowRequestId)
+{
+    <ui-text text="@($"Request ID: {Model.RequestId}")" />
+}

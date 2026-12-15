@@ -1,0 +1,62 @@
+﻿@page
+@model IndexModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UIKitter Designer</title>
+    <link rel="stylesheet" href="~/css/designer.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="d-toolbar">
+        <strong class="d-brand">UIKitter Designer</strong>
+        <label class="d-field">Name <input id="page-name" type="text" spellcheck="false" /></label>
+        <label class="d-field d-field--grow">Title <input id="page-title" type="text" /></label>
+        <div class="d-actions">
+            <button id="btn-render" class="d-btn d-btn--primary" type="button" title="Open the real rendering in a new tab">Render ↗</button>
+            <button id="btn-generate" class="d-btn" type="button">Generate .cshtml</button>
+            <button id="btn-export" class="d-btn" type="button">Export JSON</button>
+            <label class="d-btn" title="Load a previously exported design">Import JSON<input id="file-import" type="file" accept=".json,application/json" hidden /></label>
+            <button id="btn-clear" class="d-btn d-btn--danger" type="button">Clear</button>
+        </div>
+    </header>
+
+    <div class="d-workspace">
+        <aside class="d-panel d-palette" aria-label="Components">
+            <h2 class="d-panel__title">Components</h2>
+            <p class="d-hint">Drag into a region, or click to add to Main.</p>
+            <div id="palette"></div>
+        </aside>
+
+        <main class="d-canvas" id="canvas" aria-label="Page layout"></main>
+
+        <aside class="d-panel d-props" aria-label="Properties">
+            <h2 class="d-panel__title">Properties</h2>
+            <div id="props"><p class="d-hint">Select a component on the canvas.</p></div>
+        </aside>
+    </div>
+
+    <dialog id="dlg-source" class="d-dialog">
+        <div class="d-dialog__head">
+            <strong id="dlg-filename">Page.cshtml</strong>
+            <div class="d-actions">
+                <button id="btn-copy" class="d-btn" type="button">Copy</button>
+                <button id="btn-download" class="d-btn d-btn--primary" type="button">Download</button>
+                <button class="d-btn" type="button" onclick="this.closest('dialog').close()">Close</button>
+            </div>
+        </div>
+        <pre class="d-source"><code id="dlg-code"></code></pre>
+    </dialog>
+
+    @* Posts the design to the Render page (antiforgery token added by the form tag helper). *@
+    <form id="render-form" method="post" asp-page="/Render" target="_blank" hidden>
+        <input type="hidden" name="design" id="render-design" />
+    </form>
+
+    <script src="~/js/designer.js" asp-append-version="true"></script>
+</body>
+</html>
